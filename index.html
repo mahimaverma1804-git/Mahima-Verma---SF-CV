@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahima Verma — Sales Strategy Analyst · Salesforce</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #f4f6f8;
+    --white:    #ffffff;
+    --surface:  #f8f9fb;
+    --card:     #ffffff;
+    --border:   #e5e7eb;
+    --border2:  #d1d5db;
+    --dark:     #0a0f1c;
+    --body:     #374151;
+    --muted:    #6b7280;
+    --dim:      #9ca3af;
+    --blue:     #0176d3;
+    --blue-mid: #0154a3;
+    --blue-deep:#013b79;
+    --blue-bg:  #EBF4FF;
+    --blue-dim: #C7DFFF;
+    --teal:     #06a59a;
+    --cloud:    #00a1e0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CURSOR ───────────────────────────────────────── */
+  #cur {
+    width: 8px; height: 8px;
+    background: var(--blue);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .22s, height .22s, background .22s, border .22s;
+  }
+  #cur.big {
+    width: 34px; height: 34px;
+    background: transparent;
+    border: 2px solid var(--blue);
+  }
+
+  /* ── NAV ──────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3.5rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+
+  .nav-brand { display: flex; align-items: center; gap: .85rem; }
+
+  /* Salesforce cloud SVG mark */
+  .sf-cloud {
+    width: 36px; height: 24px;
+    background: var(--blue);
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .sf-cloud::before {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    background: var(--blue);
+    border-radius: 50%;
+    top: -8px; left: 4px;
+  }
+  .sf-cloud::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    background: var(--blue);
+    border-radius: 50%;
+    top: -10px; right: 2px;
+  }
+
+  .nav-name {
+    font-size: .95rem; font-weight: 700;
+    color: var(--dark); letter-spacing: -.2px;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.2rem;
+    font-size: .68rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links a { text-decoration: none; color: inherit; transition: color .18s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-badge {
+    font-size: .62rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--white);
+    background: var(--blue);
+    padding: .38rem 1rem; border-radius: 4px;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .nav-badge::before { content: '⚡'; font-size: .65rem; }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    display: grid; grid-template-columns: 1fr 380px;
+    min-height: 100vh; padding-top: 58px;
+    position: relative;
+  }
+
+  /* subtle dot pattern */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, var(--blue-dim) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: .18;
+  }
+
+  /* blue gradient glow top left */
+  .hero::after {
+    content: '';
+    position: absolute; top: -100px; left: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(1,118,211,.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 5.5rem 4rem 5rem 3.5rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; z-index: 2;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-top {}
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem; color: var(--blue); letter-spacing: 2px;
+    display: flex; align-items: center; gap: .7rem;
+    margin-bottom: 2rem;
+    animation: up .6s .1s both;
+  }
+  .hero-tag::before { content: '//'; opacity: .45; }
+
+  .hero-name {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: .92;
+    letter-spacing: -2px; color: var(--dark);
+    margin-bottom: .7rem;
+    animation: up .6s .15s both;
+  }
+  .hero-name .blue { color: var(--blue); }
+
+  .hero-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem; color: var(--muted);
+    letter-spacing: 1px; margin-bottom: 2.2rem;
+    animation: up .6s .2s both;
+  }
+  .hero-role span { color: var(--blue); }
+
+  .hero-summary {
+    font-size: .88rem; font-weight: 400; line-height: 1.85;
+    color: var(--body); max-width: 500px;
+    animation: up .6s .25s both;
+  }
+  .hero-summary strong { color: var(--dark); font-weight: 700; }
+
+  .hero-bottom { animation: up .6s .35s both; }
+
+  .contact-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: .45rem 2rem; margin-bottom: 1.5rem;
+  }
+  .c-item { display: flex; flex-direction: column; gap: .1rem; }
+  .c-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .53rem; color: var(--dim); letter-spacing: 2px; text-transform: uppercase;
+  }
+  .c-val { font-size: .76rem; color: var(--muted); text-decoration: none; }
+  .c-val:hover { color: var(--blue); }
+
+  /* pivot badge */
+  .pivot-badge {
+    display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-dim);
+    border-radius: 6px;
+    padding: .6rem 1rem;
+    font-size: .73rem; font-weight: 500;
+    color: var(--blue-mid);
+    line-height: 1.5;
+  }
+  .pivot-badge strong { font-weight: 700; color: var(--blue-deep); }
+
+  /* ── HERO RIGHT — metrics ─────────────────────────── */
+  .hero-right {
+    background: var(--blue-deep);
+    padding: 5.5rem 2.5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+    overflow: hidden;
+  }
+
+  /* subtle cloud shape watermark */
+  .hero-right::before {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.03);
+    pointer-events: none;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+    pointer-events: none;
+  }
+
+  .metrics-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; color: rgba(255,255,255,.45);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .metrics-label::before { content: '▶'; font-size: .45rem; color: var(--cloud); }
+
+  .metric {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: relative;
+    transition: padding-left .25s;
+  }
+  .metric:first-of-type { border-top: 1px solid rgba(255,255,255,.08); }
+  .metric:hover { padding-left: .6rem; }
+
+  .metric-val {
+    font-size: 2.6rem; font-weight: 800; line-height: 1;
+    color: var(--white); margin-bottom: .18rem;
+    letter-spacing: -1px;
+  }
+  .metric-val span { color: var(--cloud); }
+
+  .metric-desc { font-size: .71rem; color: rgba(255,255,255,.55); line-height: 1.5; }
+  .metric-src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .57rem; color: rgba(255,255,255,.28); margin-top: .18rem;
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  .sec { padding: 5rem 3.5rem; }
+
+  .sec-head {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.8rem;
+  }
+  .sec-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; color: var(--blue); letter-spacing: 2px;
+  }
+  .sec-title {
+    font-size: 1.6rem; font-weight: 800;
+    letter-spacing: -.5px; color: var(--dark);
+  }
+  .sec-rule { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── EXPERIENCE ───────────────────────────────────── */
+  .exp-sec { background: var(--white); }
+
+  .exp-stack { display: flex; flex-direction: column; gap: 2px; }
+
+  .exp-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    border-left: 3px solid transparent;
+    transition: border-left-color .25s, background .25s;
+  }
+  .exp-block:hover { border-left-color: var(--blue); background: var(--white); }
+
+  .exp-header {
+    padding: 1.4rem 1.8rem;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 1.2rem;
+    cursor: pointer;
+  }
+
+  .exp-dot {
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .6rem; font-weight: 800; letter-spacing: 1px;
+    color: var(--white); flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .exp-role { font-size: .98rem; font-weight: 700; color: var(--dark); margin-bottom: .18rem; }
+  .exp-co {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .63rem; color: var(--muted);
+  }
+  .exp-dates {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; color: var(--dim); white-space: nowrap;
+  }
+
+  .exp-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    padding: 0 1.8rem;
+  }
+  .exp-block.open .exp-body {
+    max-height: 700px; padding: 0 1.8rem 1.6rem;
+  }
+
+  .exp-divider { height: 1px; background: var(--border); margin-bottom: 1.2rem; }
+
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  .bullets li {
+    font-size: .81rem; line-height: 1.72; color: var(--body);
+    padding-left: 1.2rem; position: relative;
+  }
+  .bullets li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--blue); font-size: 1rem; line-height: 1.5; font-weight: 700;
+  }
+  .bullets strong { color: var(--dark); font-weight: 700; }
+  .bullets code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .73rem; color: var(--blue);
+    background: var(--blue-bg); border-radius: 3px;
+    padding: .05rem .35rem;
+  }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.1rem; }
+  .etag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .57rem; letter-spacing: .5px;
+    padding: .2rem .55rem; border-radius: 4px;
+    border: 1px solid var(--border2); color: var(--dim);
+    transition: border-color .2s, color .2s;
+    background: var(--white);
+  }
+  .etag:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ── SKILLS ───────────────────────────────────────── */
+  .skills-sec { background: var(--bg); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem 5rem; }
+
+  .sg-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; color: var(--blue); letter-spacing: 2.5px;
+    text-transform: uppercase; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .sg-label::before { content: '#'; }
+
+  .s-rows { display: flex; flex-direction: column; gap: .6rem; }
+
+  .s-row { display: flex; align-items: center; gap: .9rem; }
+  .s-name { font-size: .79rem; color: var(--body); min-width: 170px; }
+  .s-row.hl .s-name { color: var(--dark); font-weight: 600; }
+
+  .s-track { flex: 1; height: 2px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .s-fill {
+    height: 100%; background: var(--border2);
+    border-radius: 4px;
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 1.1s cubic-bezier(.4,0,.2,1);
+  }
+  .s-row.hl .s-fill { background: var(--blue); }
+
+  .s-lv {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .57rem; color: var(--dim); min-width: 52px; text-align: right;
+  }
+
+  /* ── WHY SALESFORCE ───────────────────────────────── */
+  .why-sec { background: var(--white); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  .why-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.7rem 1.5rem;
+    border-top: 3px solid transparent;
+    transition: border-top-color .25s, transform .25s, box-shadow .25s;
+    cursor: default;
+  }
+  .why-card:hover {
+    border-top-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(1,118,211,.08);
+  }
+
+  .why-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .57rem; color: var(--blue); letter-spacing: 2px; margin-bottom: .85rem;
+  }
+  .why-title { font-size: .95rem; font-weight: 700; color: var(--dark); margin-bottom: .5rem; }
+  .why-body { font-size: .77rem; line-height: 1.75; color: var(--muted); }
+  .why-body strong { color: var(--dark); }
+
+  /* ── EDUCATION ────────────────────────────────────── */
+  .edu-sec { background: var(--bg); }
+  .edu-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .edu-card { background: var(--white); padding: 1.7rem 1.5rem; transition: background .25s; }
+  .edu-card:hover { background: var(--blue-bg); }
+  .edu-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .57rem; color: var(--blue); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: .55rem;
+  }
+  .edu-name { font-size: .95rem; font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: .25rem; }
+  .edu-inst { font-size: .73rem; color: var(--muted); margin-bottom: .7rem; }
+  .edu-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .56rem; letter-spacing: 1px;
+    color: var(--blue); background: var(--blue-bg);
+    border: 1px solid var(--blue-dim);
+    border-radius: 4px; padding: .17rem .5rem;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--dark); padding: 2rem 3.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-brand { display: flex; align-items: center; gap: .8rem; }
+  .footer-cloud {
+    width: 26px; height: 17px; background: var(--blue);
+    border-radius: 8px 8px 0 0; position: relative; flex-shrink: 0;
+  }
+  .footer-cloud::before {
+    content: ''; position: absolute;
+    width: 11px; height: 11px; background: var(--blue);
+    border-radius: 50%; top: -5px; left: 2px;
+  }
+  .footer-cloud::after {
+    content: ''; position: absolute;
+    width: 13px; height: 13px; background: var(--blue);
+    border-radius: 50%; top: -7px; right: 1px;
+  }
+  .footer-name { font-size: .95rem; font-weight: 700; color: var(--white); }
+  .footer-links { display: flex; gap: 1.8rem; }
+  .footer-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--cloud); }
+  .footer-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; color: var(--cloud); letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────── */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; }
+  .d2 { transition-delay: .16s; }
+  .d3 { transition-delay: .24s; }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="sf-cloud"></div>
+    <span class="nav-name">Mahima Verma</span>
+  </div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#why">Why Salesforce</a>
+    <a href="#education">Education</a>
+  </div>
+  <div class="nav-badge">Agentforce Era</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-top">
+      <div class="hero-tag">Sales Strategy Analyst · UKI COO Office · London</div>
+      <div class="hero-name">MAHIMA<br><span class="blue">VERMA</span></div>
+      <div class="hero-role">Analytics · <span>Salesforce</span> · Sales Strategy</div>
+      <p class="hero-summary">
+        Analytically strong professional with <strong>6+ years</strong> in commercial analytics, CRM strategy and BI — now pivoting into sales strategy to bring SQL depth, Salesforce expertise and executive storytelling to a high-impact strategic role. Certified Salesforce Administrator with hands-on experience across <strong>Agentforce, Einstein Classification, Power BI and Tableau</strong>. Proven at turning complex data into clear decisions for senior leadership.
+      </p>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="contact-row">
+        <div class="c-item">
+          <span class="c-label">Email</span>
+          <a class="c-val" href="mailto:mahima.verma1804@gmail.com">mahima.verma1804@gmail.com</a>
+        </div>
+        <div class="c-item">
+          <span class="c-label">Phone</span>
+          <a class="c-val" href="tel:+447502611542">+44 7502 611542</a>
+        </div>
+        <div class="c-item">
+          <span class="c-label">LinkedIn</span>
+          <a class="c-val" href="https://www.linkedin.com/in/mahima-verma-073660125/">linkedin.com/in/mahima-verma</a>
+        </div>
+        <div class="c-item">
+          <span class="c-label">Location</span>
+          <span class="c-val">London, UK · E14 9GN</span>
+        </div>
+      </div>
+      <div class="pivot-badge">
+        ⚡ <span><strong>Deliberate pivot into Sales Strategy</strong> — bringing senior analytical depth to a role where I can build commercial strategy expertise at the world's #1 AI CRM.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- METRICS PANEL -->
+  <div class="hero-right">
+    <div class="metrics-label">Impact Metrics</div>
+
+    <div class="metric">
+      <div class="metric-val"><span>$</span>22M</div>
+      <div class="metric-desc">Revenue opportunity identified via territory &amp; competitive analysis</div>
+      <div class="metric-src">// United Airlines · go-to-market strategy</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val"><span>$</span>12M</div>
+      <div class="metric-desc">Incremental revenue from customer segmentation &amp; tier strategy</div>
+      <div class="metric-src">// United Airlines · SQL segmentation analysis</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">30<span>+</span></div>
+      <div class="metric-desc">Markets covered with Salesforce CRM reporting &amp; analytics</div>
+      <div class="metric-src">// Coca-Cola EMEA · Agentforce &amp; Einstein</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">45<span>%</span></div>
+      <div class="metric-desc">Reduction in manual reporting via AI-assisted automation</div>
+      <div class="metric-src">// Coca-Cola · Power BI Copilot &amp; Agentforce</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val"><span>£</span>40K</div>
+      <div class="metric-desc">Annual savings driven by SQL analytics &amp; BI dashboards</div>
+      <div class="metric-src">// HelloFresh · Tableau &amp; SQL infrastructure</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="sec exp-sec" id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-idx">01</div>
+    <div class="sec-title">Work Experience</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="exp-stack">
+
+    <!-- Coca-Cola -->
+    <div class="exp-block open reveal">
+      <div class="exp-header" onclick="toggle(this)">
+        <div class="exp-dot" style="background:#e2001a">CC</div>
+        <div>
+          <div class="exp-role">Analytics &amp; Sales Strategy Lead — Consumer Care</div>
+          <div class="exp-co">Konecta · Coca-Cola &nbsp;|&nbsp; Salesforce Agentforce · Einstein Classification · Power BI</div>
+        </div>
+        <div class="exp-dates">May 2025 – Present</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-divider"></div>
+        <ul class="bullets">
+          <li>Conducted strategic market analysis across <strong>30+ European markets</strong> using <code>SQL</code> and <code>Power BI</code>, uncovering <strong>~€5M in expansion opportunities</strong> — packaged into executive-level business reviews presented to senior leadership to inform multi-year go-to-market planning.</li>
+          <li>Deployed <strong>Salesforce Agentforce</strong> to automate lead classification and opportunity routing workflows, and implemented <strong>Einstein Classification</strong> to categorise consumer interactions at scale — reducing manual reporting by <strong>45%</strong> and improving SLA performance by <strong>40%</strong>.</li>
+          <li>Redesigned <strong>Salesforce CRM</strong> reporting structures and pipeline visibility dashboards, enabling the commercial team to track engagement and campaign performance in real time — driving an <strong>18% increase in campaign engagement</strong> across European markets.</li>
+          <li>Delivered regular <strong>executive-level business reviews</strong> to UKI and EMEA senior leadership, translating complex multi-market data into clear strategic narratives and prioritised recommendations.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="etag">Salesforce Agentforce</span><span class="etag">Einstein Classification</span>
+          <span class="etag">Power BI</span><span class="etag">SQL</span>
+          <span class="etag">Go-to-Market Strategy</span><span class="etag">Executive Storytelling</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HelloFresh -->
+    <div class="exp-block open reveal d1">
+      <div class="exp-header" onclick="toggle(this)">
+        <div class="exp-dot" style="background:#2d6a4f">HF</div>
+        <div>
+          <div class="exp-role">Lead Analyst — Customer Strategy &amp; Experience</div>
+          <div class="exp-co">HelloFresh UK &nbsp;|&nbsp; SQL · Tableau · Power BI · A/B Testing</div>
+        </div>
+        <div class="exp-dates">Sep 2023 – May 2025</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-divider"></div>
+        <ul class="bullets">
+          <li>Built end-to-end <strong>BI infrastructure using SQL, Tableau and Power BI</strong>, delivering executive dashboards that tracked cost drivers and operational KPIs — reducing annual costs by <strong>£40K+</strong> and enabling leadership to identify performance gaps in real time.</li>
+          <li>Designed and executed <strong>A/B testing frameworks</strong> — wrote complex <code>SQL</code> queries to extract and segment customer cohorts, visualised results in <code>Tableau</code>, and presented structured findings to cross-functional leadership; delivered <strong>5% retention improvement</strong> and <strong>15% churn reduction</strong>.</li>
+          <li>Led <strong>root cause analysis</strong> on operational performance — queried large datasets in SQL, identified failure patterns, and built structured executive presentations with prioritised recommendations that drove measurable cost improvements of <strong>~£10K/month</strong>.</li>
+          <li>Built executive-level <strong>Tableau dashboards</strong> monitoring operational adherence, driving a <strong>15% compliance improvement</strong> and reducing monthly compensation costs by <strong>~£30K</strong>.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="etag">SQL</span><span class="etag">Tableau</span>
+          <span class="etag">Power BI</span><span class="etag">A/B Testing</span>
+          <span class="etag">Root Cause Analysis</span><span class="etag">Executive Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- United Airlines -->
+    <div class="exp-block open reveal d2">
+      <div class="exp-header" onclick="toggle(this)">
+        <div class="exp-dot" style="background:#003087">UA</div>
+        <div>
+          <div class="exp-role">Commercial Analyst — Sales Strategy &amp; Operations</div>
+          <div class="exp-co">United Airlines &nbsp;|&nbsp; Salesforce CRM · SQL · Territory &amp; Revenue Analysis</div>
+        </div>
+        <div class="exp-dates">Oct 2019 – Sep 2022</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-divider"></div>
+        <ul class="bullets">
+          <li>Delivered <strong>$22M revenue opportunity</strong> analysis through territory benchmarking and competitive gap modelling — built <code>SQL</code> data extracts, designed <code>Tableau</code> visualisations, and presented strategic recommendations to sales leadership that shaped go-to-market prioritisation across US hubs.</li>
+          <li>Conducted <strong>customer segmentation and spend analysis</strong> using SQL — identified undermonetised corporate tiers, modelled revenue upside, and presented the business case to commercial leadership; strategic tier upgrade programme generated <strong>$12M in incremental revenue</strong>.</li>
+          <li>Built <strong>Salesforce pipeline dashboards</strong> tracking lead conversion rates, deal stage velocity and client performance in real time — supporting <strong>sales forecasting cycles</strong> and enabling leadership to identify at-risk accounts; drove <strong>30% increase in B2B retention</strong>.</li>
+          <li>Automated <strong>Salesforce sales workflows</strong> for lead assignment, opportunity updates and pipeline reporting — reducing manual intervention by <strong>40%</strong> and freeing capacity for client-facing activity.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="etag">Salesforce CRM</span><span class="etag">SQL</span>
+          <span class="etag">Territory Analysis</span><span class="etag">Revenue Modelling</span>
+          <span class="etag">Sales Forecasting</span><span class="etag">Pipeline Reporting</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sec skills-sec" id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-idx">02</div>
+    <div class="sec-title">Skills &amp; Tools</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div>
+      <div class="sg-label">Salesforce &amp; AI Stack</div>
+      <div class="s-rows">
+        <div class="s-row hl reveal"><span class="s-name">Salesforce CRM</span><div class="s-track"><div class="s-fill" data-w=".95"></div></div><span class="s-lv">Certified</span></div>
+        <div class="s-row hl reveal d1"><span class="s-name">Agentforce</span><div class="s-track"><div class="s-fill" data-w=".8"></div></div><span class="s-lv">Advanced</span></div>
+        <div class="s-row hl reveal d2"><span class="s-name">Einstein Classification</span><div class="s-track"><div class="s-fill" data-w=".75"></div></div><span class="s-lv">Advanced</span></div>
+        <div class="s-row reveal d3"><span class="s-name">Power BI Copilot</span><div class="s-track"><div class="s-fill" data-w=".78"></div></div><span class="s-lv">Advanced</span></div>
+        <div class="s-row reveal"><span class="s-name">Power Automate</span><div class="s-track"><div class="s-fill" data-w=".7"></div></div><span class="s-lv">Proficient</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sg-label">Data &amp; Analytics</div>
+      <div class="s-rows">
+        <div class="s-row hl reveal"><span class="s-name">SQL</span><div class="s-track"><div class="s-fill" data-w=".95"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row hl reveal d1"><span class="s-name">Tableau</span><div class="s-track"><div class="s-fill" data-w=".9"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row hl reveal d2"><span class="s-name">Power BI</span><div class="s-track"><div class="s-fill" data-w=".92"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal d3"><span class="s-name">Advanced Excel / Google Sheets</span><div class="s-track"><div class="s-fill" data-w=".88"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal"><span class="s-name">Python (pandas)</span><div class="s-track"><div class="s-fill" data-w=".5"></div></div><span class="s-lv">Proficient</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sg-label">Sales Strategy</div>
+      <div class="s-rows">
+        <div class="s-row hl reveal"><span class="s-name">Pipeline &amp; Forecast Reporting</span><div class="s-track"><div class="s-fill" data-w=".88"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row hl reveal d1"><span class="s-name">Territory &amp; Revenue Analysis</span><div class="s-track"><div class="s-fill" data-w=".85"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal d2"><span class="s-name">Customer Segmentation</span><div class="s-track"><div class="s-fill" data-w=".9"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal d3"><span class="s-name">Go-to-Market Planning</span><div class="s-track"><div class="s-fill" data-w=".78"></div></div><span class="s-lv">Advanced</span></div>
+        <div class="s-row reveal"><span class="s-name">A/B Testing &amp; Experimentation</span><div class="s-track"><div class="s-fill" data-w=".87"></div></div><span class="s-lv">Expert</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sg-label">Leadership &amp; Communication</div>
+      <div class="s-rows">
+        <div class="s-row hl reveal"><span class="s-name">Executive Storytelling</span><div class="s-track"><div class="s-fill" data-w=".92"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row hl reveal d1"><span class="s-name">Senior Stakeholder Management</span><div class="s-track"><div class="s-fill" data-w=".93"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal d2"><span class="s-name">Cross-functional Collaboration</span><div class="s-track"><div class="s-fill" data-w=".9"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal d3"><span class="s-name">Business Review Facilitation</span><div class="s-track"><div class="s-fill" data-w=".88"></div></div><span class="s-lv">Expert</span></div>
+        <div class="s-row reveal"><span class="s-name">Google Slides / PowerPoint</span><div class="s-track"><div class="s-fill" data-w=".9"></div></div><span class="s-lv">Expert</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- WHY SALESFORCE -->
+<div class="sec why-sec" id="why">
+  <div class="sec-head reveal">
+    <div class="sec-idx">03</div>
+    <div class="sec-title">Why Salesforce</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="why-grid">
+
+    <div class="why-card reveal">
+      <div class="why-num">01 // Salesforce Native</div>
+      <div class="why-title">I already live in the platform</div>
+      <div class="why-body">Certified Salesforce Administrator with hands-on experience deploying <strong>Agentforce and Einstein Classification</strong> in a live commercial environment. I'm not learning Salesforce for this role — I'm bringing depth in it.</div>
+    </div>
+
+    <div class="why-card reveal d1">
+      <div class="why-num">02 // Revenue Analysis</div>
+      <div class="why-title">I've found $34M in revenue</div>
+      <div class="why-body">$22M through territory benchmarking at United Airlines. $12M through customer tier segmentation. Both involved SQL extracts, Tableau visualisations, and <strong>presenting a business case to senior commercial leadership</strong> that changed decisions.</div>
+    </div>
+
+    <div class="why-card reveal d2">
+      <div class="why-num">03 // Executive Storytelling</div>
+      <div class="why-title">Complex data, clear story</div>
+      <div class="why-body">At Coca-Cola I delivered executive business reviews to EMEA senior leadership across 30+ markets. At HelloFresh I presented A/B test results and root cause findings that <strong>changed policy decisions</strong>. That's the COO Office brief.</div>
+    </div>
+
+    <div class="why-card reveal">
+      <div class="why-num">04 // SQL at the Core</div>
+      <div class="why-title">Querying is how I think</div>
+      <div class="why-body">SQL isn't a tool I use occasionally — it's how I extract, validate, segment and model data at every stage of analysis. From cohort queries at HelloFresh to territory gap analysis at United Airlines, <strong>SQL is fundamental to my work</strong>.</div>
+    </div>
+
+    <div class="why-card reveal d1">
+      <div class="why-num">05 // The Pivot Rationale</div>
+      <div class="why-title">Depth, not duration</div>
+      <div class="why-body">This role asks for 1–3 years. I have 6+. That's not a mismatch — it's a deliberate choice. I'm bringing <strong>senior analytical rigour to a role where I can build commercial strategy expertise</strong> at the company defining the agentic era.</div>
+    </div>
+
+    <div class="why-card reveal d2">
+      <div class="why-num">06 // The Agentic Era</div>
+      <div class="why-title">Agentforce is the future I want</div>
+      <div class="why-body">I've already deployed Agentforce in a commercial setting. Joining Salesforce means <strong>building strategy for the platform I believe in</strong> — at a company that is reshaping how businesses and AI work together. That's where I want to grow.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="sec edu-sec" id="education">
+  <div class="sec-head reveal">
+    <div class="sec-idx">04</div>
+    <div class="sec-title">Education &amp; Certifications</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="edu-row">
+    <div class="edu-card reveal">
+      <div class="edu-type">Masters · 2022–2023</div>
+      <div class="edu-name">Business Management</div>
+      <div class="edu-inst">University of London</div>
+      <span class="edu-badge">Distinction</span>
+    </div>
+    <div class="edu-card reveal d1">
+      <div class="edu-type">Bachelors · 2015–2019</div>
+      <div class="edu-name">Engineering</div>
+      <div class="edu-inst">NSIT, University of Delhi</div>
+      <span class="edu-badge">Merit</span>
+    </div>
+    <div class="edu-card reveal d2">
+      <div class="edu-type">Certifications</div>
+      <div class="edu-name">Salesforce Certified Administrator</div>
+      <div class="edu-inst">SQL &amp; Power BI · DataCamp &nbsp;|&nbsp; Claude 101 &nbsp;|&nbsp; COPC Workforce Management</div>
+      <span class="edu-badge">Certified</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-cloud"></div>
+    <span class="footer-name">Mahima Verma</span>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:mahima.verma1804@gmail.com">mahima.verma1804@gmail.com</a>
+    <a href="tel:+447502611542">+44 7502 611542</a>
+    <a href="https://www.linkedin.com/in/mahima-verma-073660125/">LinkedIn</a>
+  </div>
+  <div class="footer-role">// Sales Strategy Analyst · UKI · Salesforce</div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.why-card,.edu-card,.exp-block,.metric').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  });
+
+  function toggle(header) {
+    header.closest('.exp-block').classList.toggle('open');
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.s-fill').forEach(f => {
+        f.style.transform = `scaleX(${f.dataset.w})`;
+      });
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
